@@ -2,13 +2,17 @@
   "name": "tw-react-monorepo",
   "private": true,
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
+    "preinstall": "npx only-allow pnpm",
+    "dev": "turbo build --filter='./packages/*' && turbo dev --filter=@repo/sandbox",
+    "dev:sandbox": "pnpm build:deps && concurrently 'turbo dev --filter=@repo/ui-core' 'turbo dev --filter=@repo/sandbox'",
+    "build": "turbo build",
+    "build:deps": "turbo build --filter=@repo/tokens --filter=@repo/themes",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "prettier": "^3.6.2",
     "turbo": "^2.6.0",
     "typescript": "5.9.2"

@@ -1,0 +1,70 @@
+{
+  "name": "@repo/tokens",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./colors": {
+      "import": "./dist/colors.js",
+      "require": "./dist/colors.cjs",
+      "types": "./dist/colors.d.ts"
+    },
+    "./typography": {
+      "import": "./dist/typography.js",
+      "require": "./dist/typography.cjs",
+      "types": "./dist/typography.d.ts"
+    },
+    "./spacing": {
+      "import": "./dist/spacing.js",
+      "require": "./dist/spacing.cjs",
+      "types": "./dist/spacing.d.ts"
+    },
+    "./radii": {
+      "import": "./dist/radii.js",
+      "require": "./dist/radii.cjs",
+      "types": "./dist/radii.d.ts"
+    },
+    "./shadows": {
+      "import": "./dist/shadows.js",
+      "require": "./dist/shadows.cjs",
+      "types": "./dist/shadows.d.ts"
+    },
+    "./border-width": {
+      "import": "./dist/border-width.js",
+      "require": "./dist/border-width.cjs",
+      "types": "./dist/border-width.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown",
+    "clean": "rm -rf dist",
+    "prebuild": "pnpm clean",
+    "lint": "eslint src/**/*.ts* --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "tsdown": "^0.16.0",
+    "typescript": "^5.9.3"
+  }
+}

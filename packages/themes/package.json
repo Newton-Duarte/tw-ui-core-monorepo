@@ -1,0 +1,36 @@
+{
+  "name": "@repo/themes",
+  "version": "1.0.0",
+  "description": "",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./reset.css": "./dist/reset.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "generate": "tsx src/scripts/generate-css.ts",
+    "build": "pnpm generate",
+    "dev": "pnpm generate",
+    "clean": "rm -rf dist",
+    "prebuild": "pnpm clean",
+    "lint": "eslint src --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@repo/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^24.6.0",
+    "tailwindcss": "^4.1.16",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

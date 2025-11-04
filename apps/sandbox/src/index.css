@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@repo/ui-core/index.css";
+
+@utility container {
+  padding: 2rem;
+  margin-inline: auto;
+
+  @variant 2xl {
+    width: 90rem;
+  }
+}
